@@ -1,0 +1,1135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Cosmos - AI Career Advisor</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- AUTH SCREEN -->
+    <div class="auth-screen" id="authScreen">
+        <div class="cosmic-glow"></div>
+        <div class="auth-content">
+            <div class="logo-container">
+                <svg class="logo-icon" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <h1 class="app-title">CAREER COSMOS</h1>
+                <p class="app-subtitle">by CODEpreneurs</p>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-box" id="loginBox">
+                <h2 class="auth-title">Welcome Back! 🚀</h2>
+                <p class="auth-subtitle">Log in to continue your journey</p>
+                <form id="loginForm" class="auth-form">
+                    <div class="input-group">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input type="text" id="loginUsername" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="auth-button">
+                        <span>Launch Mission</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </button>
+                </form>
+                <p class="auth-switch">New here? <a href="#" id="showSignup">Create Account</a></p>
+                <div id="authError" class="auth-error" style="display:none;"></div>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="auth-box" id="signupBox" style="display:none;">
+                <h2 class="auth-title">Join the Cosmos! ✨</h2>
+                <p class="auth-subtitle">Start your career journey today</p>
+                <form id="signupForm" class="auth-form">
+                    <div class="input-group">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <input type="text" id="signupUsername" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <input type="email" id="signupEmail" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                        <input type="password" id="signupPassword" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="auth-button">
+                        <span>Begin Journey</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </button>
+                </form>
+                <p class="auth-switch">Already registered? <a href="#" id="showLogin">Log In</a></p>
+                <div id="signupError" class="auth-error" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAT SCREEN -->
+    <div class="chat-screen" id="chatScreen" style="display: none;">
+        <!-- Hamburger Menu -->
+        <button class="hamburger-btn" id="hamburgerBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+
+        <!-- Sidebar Menu -->
+        <div class="sidebar-menu" id="sidebarMenu">
+            <div class="sidebar-header">
+                <h3>🎯 Power Features</h3>
+                <button class="close-btn" id="closeSidebar">×</button>
+            </div>
+            <div class="sidebar-content">
+                <div class="feature-category">
+                    <h4>🔍 Reality Check</h4>
+                    <button class="feature-btn" data-feature="career_mirror">Career Mirror</button>
+                    <button class="feature-btn" data-feature="brutal_truth">One Brutal Truth</button>
+                    <button class="feature-btn" data-feature="confidence_detector">Confidence Detector</button>
+                    <button class="feature-btn" data-feature="rejection_predictor">Rejection Predictor</button>
+                </div>
+                <div class="feature-category">
+                    <h4>🔮 Future Insights</h4>
+                    <button class="feature-btn" data-feature="alternate_future">Alternate-Future Simulator</button>
+                    <button class="feature-btn" data-feature="do_nothing_forecast">"Do Nothing" Forecast</button>
+                </div>
+                <div class="feature-category">
+                    <h4>📊 Career Tools</h4>
+                    <button class="feature-btn" data-feature="skill_translator">Skill-to-Job Translator</button>
+                    <button class="feature-btn" data-feature="salary_reality">Salary Reality Check</button>
+                    <button class="feature-btn" data-feature="market_saturation">Market Saturation</button>
+                    <button class="feature-btn" data-feature="regret_minimizer">Regret Minimizer</button>
+                </div>
+                <div class="feature-category">
+                    <h4>🎯 My Journey</h4>
+                    <button class="sidebar-item" id="viewGoalsBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <circle cx="12" cy="12" r="6"/>
+                            <circle cx="12" cy="12" r="2"/>
+                        </svg>
+                        <span>My Goals</span>
+                    </button>
+                    <button class="sidebar-item" id="viewMemoryBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        <span>My Memory</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-header">
+            <div class="header-left">
+                <svg class="header-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <div>
+                    <h2 class="header-title">CAREER COSMOS</h2>
+                    <p class="header-subtitle" id="currentPersona">💼 Career Coach Mike</p>
+                </div>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    <span>Lvl <span id="userLevel">1</span></span>
+                </div>
+                <div class="stat-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="8" r="7"/>
+                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                    </svg>
+                    <span><span id="userXP">0</span> XP</span>
+                </div>
+                <div class="stat-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="12" r="6"/>
+                        <circle cx="12" cy="12" r="2"/>
+                    </svg>
+                    <span><span id="userStreak">1</span>🔥</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="messages-container" id="messagesContainer"></div>
+
+        <div class="input-container">
+            <div class="message-form">
+                <input type="text" id="messageInput" placeholder="Ask anything about your career..." autocomplete="off">
+                <button id="sendButton" class="send-button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GOAL MODAL -->
+    <div id="goalModal" class="modal-overlay-goal" style="display: none;">
+        <div class="modal-container-goal">
+            <div class="modal-header-goal">
+                <h2 id="goalModalTitle" class="modal-title-goal">🎯 My Career Goals</h2>
+                <button id="closeGoalModal" class="modal-close-goal">×</button>
+            </div>
+            
+            <!-- Goals List View -->
+            <div id="goalsListView">
+                <div id="goalsList" class="goals-list">
+                    <!-- Goals will be loaded here -->
+                </div>
+                <button class="add-goal-btn-main" id="addGoalFromList">+ Add New Goal</button>
+            </div>
+            
+            <!-- Add/Edit Goal Form -->
+            <div id="goalFormView" style="display: none;">
+                <form id="goalForm" class="goal-form">
+                    <div class="form-group">
+                        <label>Goal Title *</label>
+                        <input type="text" id="goalTitle" placeholder="e.g., Land a job at Google" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="goalDescription" rows="3" placeholder="What do you want to achieve?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Target Date</label>
+                        <input type="date" id="goalTargetDate">
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" class="goal-save-btn">💾 Save Goal</button>
+                        <button type="button" class="goal-cancel-btn" id="cancelGoalForm">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MEMORY DASHBOARD MODAL -->
+    <div id="memoryModal" class="modal-overlay-goal" style="display: none;">
+        <div class="modal-container-goal" style="max-width: 900px;">
+            <div class="modal-header-goal">
+                <h2 id="memoryModalTitle" class="modal-title-goal">🧠 My Career Memory</h2>
+                <button id="closeMemoryModal" class="modal-close-goal">×</button>
+            </div>
+
+            <!-- Memory Stats -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <div class="memory-stat-card">
+                    <div class="memory-stat-icon">💬</div>
+                    <div class="memory-stat-value" id="totalConversations">0</div>
+                    <div class="memory-stat-label">Conversations</div>
+                </div>
+                <div class="memory-stat-card">
+                    <div class="memory-stat-icon">🧠</div>
+                    <div class="memory-stat-value" id="totalMemories">0</div>
+                    <div class="memory-stat-label">Memories</div>
+                </div>
+                <div class="memory-stat-card">
+                    <div class="memory-stat-icon">💡</div>
+                    <div class="memory-stat-value" id="actionableInsights">0</div>
+                    <div class="memory-stat-label">Insights</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="memory-tabs">
+                <button class="memory-tab active" data-tab="topics">📚 Topics</button>
+                <button class="memory-tab" data-tab="insights">💡 Insights</button>
+                <button class="memory-tab" data-tab="patterns">📊 Patterns</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="memoryContent" style="margin-top: 1.5rem;">
+                <!-- Topics Tab -->
+                <div id="topicsTab" class="memory-tab-content active">
+                    <h3 style="color: #FFD700; margin-bottom: 1rem;">Topics We've Discussed</h3>
+                    <div id="topicsList" class="memory-items-grid"></div>
+                </div>
+
+                <!-- Insights Tab -->
+                <div id="insightsTab" class="memory-tab-content" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="color: #FFD700; margin: 0;">AI-Generated Insights</h3>
+                        <button id="generateInsightBtn" class="btn-primary" style="padding: 0.5rem 1rem;">
+                            🔮 Generate New Insight
+                        </button>
+                    </div>
+                    <div id="insightsList" class="insights-container"></div>
+                </div>
+
+                <!-- Patterns Tab -->
+                <div id="patternsTab" class="memory-tab-content" style="display: none;">
+                    <h3 style="color: #FFD700; margin-bottom: 1rem;">Your Career Patterns</h3>
+                    <div id="patternsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+    /* ============================================
+       GOAL MODAL STYLES
+       ============================================ */
+    .modal-overlay-goal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(5px);
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-container-goal {
+        position: relative;
+        max-width: 700px;
+        max-height: 85vh;
+        width: 90%;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        border: 2px solid #FFD700;
+        border-radius: 20px;
+        padding: 2rem;
+        overflow-y: auto;
+        box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+    }
+
+    .modal-header-goal {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #FFD700;
+    }
+
+    .modal-title-goal {
+        color: #FFD700;
+        font-size: 1.8rem;
+        margin: 0;
+    }
+
+    .modal-close-goal {
+        background: none;
+        border: none;
+        color: #FFD700;
+        font-size: 2rem;
+        cursor: pointer;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+
+    .modal-close-goal:hover {
+        background: rgba(255, 215, 0, 0.2);
+    }
+
+    /* Goals List */
+    .goals-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .goal-item {
+        background: rgba(255, 215, 0, 0.1);
+        border: 2px solid #FFD700;
+        border-radius: 15px;
+        padding: 1.5rem;
+        transition: all 0.3s;
+    }
+
+    .goal-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .goal-item.completed {
+        opacity: 0.7;
+        border-color: #4CAF50;
+    }
+
+    .goal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    .goal-title {
+        color: #FFD700;
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .goal-status {
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .goal-status.active {
+        background: rgba(255, 215, 0, 0.3);
+        color: #FFD700;
+    }
+
+    .goal-status.completed {
+        background: rgba(76, 175, 80, 0.3);
+        color: #4CAF50;
+    }
+
+    .goal-description {
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 1rem;
+        line-height: 1.5;
+    }
+
+    .goal-progress-bar {
+        width: 100%;
+        height: 8px;
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 1rem 0;
+    }
+
+    .goal-progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+        transition: width 0.3s;
+    }
+
+    .goal-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .goal-date {
+        color: rgba(255, 215, 0, 0.7);
+        font-size: 0.9rem;
+    }
+
+    .goal-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .goal-action-btn {
+        padding: 0.4rem 0.8rem;
+        border: 1px solid #FFD700;
+        background: transparent;
+        color: #FFD700;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: all 0.3s;
+    }
+
+    .goal-action-btn:hover {
+        background: rgba(255, 215, 0, 0.2);
+    }
+
+    .goal-action-btn.complete {
+        border-color: #4CAF50;
+        color: #4CAF50;
+    }
+
+    .goal-action-btn.delete {
+        border-color: #f44336;
+        color: #f44336;
+    }
+
+    /* Goal Form */
+    .goal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .goal-form .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .goal-form label {
+        color: #FFD700;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .goal-form input,
+    .goal-form textarea {
+        padding: 0.8rem;
+        background: rgba(0, 0, 0, 0.5);
+        border: 2px solid #FFD700;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s;
+    }
+
+    .goal-form input:focus,
+    .goal-form textarea:focus {
+        border-color: #FFA500;
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    }
+
+    .goal-form textarea {
+        resize: vertical;
+        font-family: inherit;
+    }
+
+    .form-buttons {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .goal-save-btn,
+    .goal-cancel-btn,
+    .add-goal-btn-main {
+        padding: 1rem 2rem;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        flex: 1;
+    }
+
+    .goal-save-btn {
+        background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        color: #000;
+        box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .goal-save-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 30px rgba(255, 215, 0, 0.6);
+    }
+
+    .goal-cancel-btn {
+        background: transparent;
+        color: #FFD700;
+        border: 2px solid #FFD700;
+    }
+
+    .goal-cancel-btn:hover {
+        background: rgba(255, 215, 0, 0.1);
+    }
+
+    .add-goal-btn-main {
+        background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        color: #000;
+        margin-top: 1rem;
+    }
+
+    .add-goal-btn-main:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 30px rgba(255, 215, 0, 0.6);
+    }
+
+    .empty-goals {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: rgba(255, 215, 0, 0.7);
+    }
+
+    .empty-goals svg {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+
+    /* ============================================
+       MEMORY DASHBOARD STYLES
+       ============================================ */
+    .memory-stat-card {
+        background: linear-gradient(135deg, rgba(138, 43, 226, 0.1), rgba(75, 0, 130, 0.1));
+        border: 1px solid rgba(138, 43, 226, 0.3);
+        border-radius: 12px;
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .memory-stat-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .memory-stat-value {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #FFD700;
+        margin-bottom: 0.25rem;
+    }
+
+    .memory-stat-label {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+    }
+
+    .memory-tabs {
+        display: flex;
+        gap: 0.5rem;
+        border-bottom: 2px solid rgba(138, 43, 226, 0.3);
+        padding-bottom: 0.5rem;
+    }
+
+    .memory-tab {
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.6);
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        cursor: pointer;
+        border-radius: 8px 8px 0 0;
+        transition: all 0.3s;
+    }
+
+    .memory-tab:hover {
+        background: rgba(138, 43, 226, 0.1);
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .memory-tab.active {
+        background: rgba(138, 43, 226, 0.2);
+        color: #FFD700;
+        border-bottom: 2px solid #FFD700;
+    }
+
+    .memory-tab-content {
+        animation: fadeIn 0.3s;
+    }
+
+    .memory-items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1rem;
+    }
+
+    .memory-item {
+        background: linear-gradient(135deg, rgba(138, 43, 226, 0.1), rgba(75, 0, 130, 0.1));
+        border: 1px solid rgba(138, 43, 226, 0.3);
+        border-radius: 12px;
+        padding: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .memory-item:hover {
+        transform: translateY(-2px);
+        border-color: #FFD700;
+        box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);
+    }
+
+    .memory-item-description {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.9rem;
+    }
+
+    .insights-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .insight-card {
+        background: linear-gradient(135deg, rgba(138, 43, 226, 0.15), rgba(75, 0, 130, 0.15));
+        border: 1px solid rgba(138, 43, 226, 0.4);
+        border-radius: 12px;
+        padding: 1.5rem;
+        position: relative;
+    }
+
+    .insight-card.high-priority {
+        border-color: #ff4757;
+    }
+
+    .insight-card.medium-priority {
+        border-color: #FFD700;
+    }
+
+    .insight-card.low-priority {
+        border-color: rgba(138, 43, 226, 0.4);
+    }
+
+    .insight-priority {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+
+    .insight-priority.high {
+        background: rgba(255, 71, 87, 0.3);
+        color: #ff4757;
+    }
+
+    .insight-priority.medium {
+        background: rgba(255, 215, 0, 0.3);
+        color: #FFD700;
+    }
+
+    .insight-priority.low {
+        background: rgba(138, 43, 226, 0.3);
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .insight-title {
+        color: #FFD700;
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 0.75rem;
+        padding-right: 5rem;
+    }
+
+    .insight-description {
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    .insight-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(138, 43, 226, 0.3);
+    }
+
+    .insight-date {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.9rem;
+    }
+
+    .insight-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .btn-insight-action {
+        background: rgba(138, 43, 226, 0.3);
+        border: 1px solid rgba(138, 43, 226, 0.5);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+    }
+
+    .btn-insight-action:hover {
+        background: rgba(138, 43, 226, 0.5);
+        transform: translateY(-1px);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        color: #000;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .pattern-item {
+        background: linear-gradient(135deg, rgba(138, 43, 226, 0.1), rgba(75, 0, 130, 0.1));
+        border-left: 4px solid #FFD700;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+
+    .pattern-title {
+        color: #FFD700;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+    }
+
+    .pattern-description {
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.6;
+    }
+
+    .loading-spinner {
+        text-align: center;
+        padding: 2rem;
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .empty-state svg {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+
+    .sidebar-item {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: transparent;
+        border: 1px solid rgba(138, 43, 226, 0.3);
+        color: #FFD700;
+        border-radius: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s;
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .sidebar-item:hover {
+        background: rgba(138, 43, 226, 0.2);
+        border-color: #FFD700;
+        transform: translateX(5px);
+    }
+
+    .sidebar-item svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    </style>
+
+    <script src="/static/js/main.js"></script>
+    
+    <script>
+    // ============================================
+    // MEMORY DASHBOARD EVENT LISTENERS
+    // ============================================
+    
+    document.getElementById('viewMemoryBtn').addEventListener('click', () => {
+        toggleSidebar();
+        showMemoryDashboard();
+    });
+
+    document.getElementById('closeMemoryModal').addEventListener('click', closeMemoryModal);
+
+    document.querySelectorAll('.memory-tab').forEach(tab => {
+        tab.addEventListener('click', () => switchMemoryTab(tab.dataset.tab));
+    });
+
+    document.getElementById('generateInsightBtn').addEventListener('click', generateNewInsight);
+
+    // Show Memory Dashboard
+    async function showMemoryDashboard() {
+        document.getElementById('memoryModal').style.display = 'flex';
+        loadMemoryStats();
+        loadMemoryData();
+    }
+
+    function closeMemoryModal() {
+        document.getElementById('memoryModal').style.display = 'none';
+    }
+
+    // Switch Tabs
+    function switchMemoryTab(tabName) {
+        // Update active tab
+        document.querySelectorAll('.memory-tab').forEach(tab => {
+            tab.classList.toggle('active', tab.dataset.tab === tabName);
+        });
+
+        // Show/hide content
+        document.querySelectorAll('.memory-tab-content').forEach(content => {
+            content.style.display = 'none';
+        });
+
+        const activeContent = document.getElementById(`${tabName}Tab`);
+        if (activeContent) {
+            activeContent.style.display = 'block';
+        }
+    }
+
+    // Load Memory Stats
+    async function loadMemoryStats() {
+        try {
+            const response = await fetch(`/api/memory-stats/${currentUser.id}`);
+            const data = await response.json();
+
+            if (data.success) {
+                document.getElementById('totalConversations').textContent = data.stats.total_conversations;
+                document.getElementById('totalMemories').textContent = data.stats.total_memories;
+                document.getElementById('actionableInsights').textContent = data.stats.actionable_insights;
+            }
+        } catch (error) {
+            console.error('Error loading memory stats:', error);
+        }
+    }
+
+    // Load Memory Data
+    async function loadMemoryData() {
+        await loadTopics();
+        await loadInsights();
+        await loadPatterns();
+    }
+
+    // Load Topics
+    async function loadTopics() {
+        const topicsList = document.getElementById('topicsList');
+        topicsList.innerHTML = '<div class="loading-spinner">Loading topics...</div>';
+
+        try {
+            const response = await fetch(`/api/memory/${currentUser.id}`);
+            const data = await response.json();
+
+            if (data.success && data.memory.topics && data.memory.topics.length > 0) {
+                topicsList.innerHTML = data.memory.topics.map(topic => `
+                    <div class="memory-item">
+                        <div class="memory-item-header">
+                            <div class="memory-item-title">${formatTopicName(topic.key)}</div>
+                            <div class="memory-item-count">${topic.mentioned_count}x</div>
+                        </div>
+                        <div class="memory-item-description">
+                            ${topic.value ? topic.value.substring(0, 100) + '...' : 'Discussed multiple times'}
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                topicsList.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <h3>No topics tracked yet</h3>
+                        <p>Start chatting to build your career memory!</p>
+                    </div>
+                `;
+            }
+        } catch (error) {
+            console.error('Error loading topics:', error);
+            topicsList.innerHTML = '<div class="empty-state">Error loading topics</div>';
+        }
+    }
+
+    // Load Insights
+    async function loadInsights() {
+        const insightsList = document.getElementById('insightsList');
+        insightsList.innerHTML = '<div class="loading-spinner">Loading insights...</div>';
+
+        try {
+            const response = await fetch(`/api/insights/${currentUser.id}`);
+            const data = await response.json();
+
+            if (data.success && data.insights.length > 0) {
+                insightsList.innerHTML = data.insights.map(insight => `
+                    <div class="insight-card ${insight.priority}-priority">
+                        <span class="insight-priority ${insight.priority}">${insight.priority.toUpperCase()}</span>
+                        <div class="insight-title">${insight.title}</div>
+                        <div class="insight-description">${insight.description}</div>
+                        <div class="insight-meta">
+                            <div class="insight-date">
+                                Created ${new Date(insight.created_at).toLocaleDateString()}
+                            </div>
+                            ${!insight.has_been_addressed ? `
+                                <div class="insight-actions">
+                                    <button class="btn-insight-action" onclick="markInsightAddressed(${insight.id})">
+                                        ✓ Mark as Addressed
+                                    </button>
+                                </div>
+                            ` : '<span style="color: #4CAF50;">✓ Addressed</span>'}
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                insightsList.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <h3>No insights yet</h3>
+                        <p>Generate insights to get AI-powered career analysis!</p>
+                    </div>
+                `;
+            }
+        } catch (error) {
+            console.error('Error loading insights:', error);
+            insightsList.innerHTML = '<div class="empty-state">Error loading insights</div>';
+        }
+    }
+
+    // Load Patterns
+    async function loadPatterns() {
+        const patternsList = document.getElementById('patternsList');
+        
+        try {
+            const response = await fetch(`/api/memory-stats/${currentUser.id}`);
+            const data = await response.json();
+
+            if (data.success && data.stats.top_topics && data.stats.top_topics.length > 0) {
+                patternsList.innerHTML = `
+                    <div class="pattern-item">
+                        <div class="pattern-title">📊 Most Discussed Topics</div>
+                        <div class="pattern-description">
+                            ${data.stats.top_topics.map(t => 
+                                `${formatTopicName(t.topic)} (${t.count} times)`
+                            ).join(', ')}
+                        </div>
+                    </div>
+                    <div class="pattern-item">
+                        <div class="pattern-title">💬 Conversation Activity</div>
+                        <div class="pattern-description">
+                            You've had ${data.stats.total_conversations} conversations with 
+                            ${data.stats.total_memories} tracked memories.
+                        </div>
+                    </div>
+                `;
+            } else {
+                patternsList.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No patterns detected yet</h3>
+                        <p>Keep chatting to reveal your career patterns!</p>
+                    </div>
+                `;
+            }
+        } catch (error) {
+            console.error('Error loading patterns:', error);
+        }
+    }
+
+    // Generate New Insight
+    async function generateNewInsight() {
+        const btn = document.getElementById('generateInsightBtn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '⏳ Generating...';
+        btn.disabled = true;
+
+        try {
+            const response = await fetch(`/api/generate-insight/${currentUser.id}`, {
+                method: 'POST'
+            });
+            const data = await response.json();
+
+            if (data.success) {
+                await loadInsights(); // Reload insights
+                if (typeof addBotMessage === 'function') {
+                    addBotMessage(`💡 I've generated a new insight for you! Check it out in the Memory Dashboard.`);
+                }
+            } else {
+                alert('Could not generate insight: ' + data.error);
+            }
+        } catch (error) {
+            console.error('Error generating insight:', error);
+            alert('Error generating insight. Please try again.');
+        } finally {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+    }
+
+    // Mark Insight as Addressed
+    async function markInsightAddressed(insightId) {
+        try {
+            const response = await fetch(`/api/insights/${currentUser.id}/${insightId}/address`, {
+                method: 'POST'
+            });
+            
+            if (response.ok) {
+                await loadInsights(); // Reload insights
+                if (typeof addBotMessage === 'function') {
+                    addBotMessage(`Great! I've marked that insight as addressed. Keep up the good work! 💪`);
+                }
+            }
+        } catch (error) {
+            console.error('Error marking insight:', error);
+        }
+    }
+
+    // Helper Functions
+    function formatTopicName(key) {
+        return key.split('_').map(word => 
+            word.charAt(0).toUpperCase() + word.slice(1)
+        ).join(' ');
+    }
+
+    // Close modals when clicking outside
+    document.getElementById('memoryModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeMemoryModal();
+        }
+    });
+
+    document.getElementById('goalModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeGoalModal();
+        }
+    });
+    </script>
+</body>
+</html>
